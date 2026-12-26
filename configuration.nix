@@ -20,7 +20,7 @@
       ./modules/boot.nix
       ./modules/hardware.nix
       ./modules/services.nix
-      ./modules/security.nix
+      ./modules/virtualisation.nix
       ./modules/packages.nix
     ];
 
