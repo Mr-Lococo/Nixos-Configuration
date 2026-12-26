@@ -24,6 +24,7 @@
 	pkgs-unstable.conan
 	pkgs-unstable.vcpkg
 	pkgs-stable.photocraft
+	pkgs-stable.filmcraft
 
   ];
   ## services user
@@ -32,6 +33,50 @@
   ## programs user
   programs.firefox.enable = true;
   programs.obs-studio.enable = true;
+  programs.starship = {
+    enable = true;
+    settings = {
+    	add_newline = true;
+	format = ''
+	  [┌──](bold green)$username$hostname$directory$git_branch$git_status
+	  [└─](bold green)$character'';
+	
+	username = {
+		show_always = true;
+		style_user = "bold cyan";
+		format = "[$user]($style)";
+	};
+
+	hostname = {
+		ssh_only = false;
+		style = "bold cyan";
+		format = "[@$hostname](style)-";
+	};
+
+	directory = {
+		style = "bold blue";
+		format = "[$path](style)";
+		truncation_lenght = 3;
+		truncate_to_repo = false;
+	};
+
+	git_branch = {
+		style = "green";
+		format = "[#$symbol$branch]($style)";
+	};
+
+	git_status = {
+		style = "red";
+		fromat = "[$all_status$ahead_behind]($style)";
+	};
+
+	character = {
+		success_symbol = "[->](bold green)";
+		error_symbol = "[->](bold red)";
+	};
+      
+    };
+  };
   programs.zsh = {
     enable = true;
     enableCompletion = true;
