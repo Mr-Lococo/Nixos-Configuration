@@ -39,8 +39,8 @@
     	add_newline = true;
 	
 	format = ''[┌──](bold blue)$username$hostname[-](bold blue)$directory$git_branch$git_status
-[└─](bold blue)$character'';
-
+[└─](bold blue)[($nix_shell$python$rust$c)](bold blue)$character'';
+	
 	username = {
 		show_always = true;
 		style_user = "bold white";
@@ -68,6 +68,10 @@
 	git_status = {
 		style = "red";
 		format = "[-$all_status$ahead_behind-]($style)";
+	};
+	
+	c = {
+		symbol = "⚙️";
 	};
 
 	character = {

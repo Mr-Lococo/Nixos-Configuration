@@ -19,8 +19,9 @@
       ./modules/users.nix
       ./modules/boot.nix
       ./modules/hardware.nix
-      	./modules/services.nix
-	./modules/packages.nix
+      ./modules/services.nix
+      ./modules/security.nix
+      ./modules/packages.nix
     ];
 
   system.stateVersion = "26.05"; # Did you read the comment?
