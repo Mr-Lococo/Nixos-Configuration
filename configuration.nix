@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, hardware-config, ... }:
 
 {
   ## unfree software
@@ -13,7 +13,7 @@
   ## imports
   imports =
     [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+      (hardware-config.outPath + "/hardware-configuration.nix")
       ./modules/network.nix
       ./modules/locale.nix
       ./modules/users.nix

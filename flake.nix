@@ -5,6 +5,12 @@
 	nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11"; ## the stable packages
 	nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable"; ## the unstable packages
 
+	## hardware
+	hardware-config = {
+	  url = "path:/etc/nixos-hardware";
+	  flake = false;
+	};
+
 	## home manager
 	home-manager = {
 	  url = "github:nix-community/home-manager/release-26.11"; 
@@ -12,7 +18,7 @@
 	};
   };
 
-  outputs = inputs@{ self, nixpkgs, nixpkgs-unstable, home-manager, ... }:
+  outputs = inputs@{ self, nixpkgs, nixpkgs-unstable, home-manager, hardware-config, ... }:
     let
 	hostname = "nixos-pc";
 	username = "lococo";
@@ -30,7 +36,7 @@
 	  inherit system;
 
 	  specialArgs = {
-	    inherit pkgs-stable pkgs-unstable;  ## we send the stable and unstable packs
+	    inherit pkgs-stable pkgs-unstable hardware-config;  ## we send the stable and unstable packs (also hardware-config)
 	  };
 	
 	  modules = [

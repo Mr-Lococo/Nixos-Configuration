@@ -1,5 +1,18 @@
 {
   "nodes": {
+    "hardware-config": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798296159,
+        "narHash": "sha256-xnGyzyKPpfx4JIbEFwSML/rcP3kIywplOJ9l0hmj6wM=",
+        "path": "/etc/nixos-hardware",
+        "type": "path"
+      },
+      "original": {
+        "path": "/etc/nixos-hardware",
+        "type": "path"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -55,6 +68,7 @@
     },
     "root": {
       "inputs": {
+        "hardware-config": "hardware-config",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable"
