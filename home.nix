@@ -37,41 +37,41 @@
     enable = true;
     settings = {
     	add_newline = true;
-	format = ''
-	  [┌──](bold green)$username$hostname$directory$git_branch$git_status
-	  [└─](bold green)$character'';
 	
+	format = ''[┌──](bold blue)$username$hostname[-](bold blue)$directory$git_branch$git_status
+[└─](bold blue)$character'';
+
 	username = {
 		show_always = true;
-		style_user = "bold cyan";
+		style_user = "bold white";
 		format = "[$user]($style)";
 	};
 
 	hostname = {
 		ssh_only = false;
-		style = "bold cyan";
-		format = "[@$hostname](style)-";
+		style = "bold white";
+		format = "[@$hostname]($style)";
 	};
 
 	directory = {
 		style = "bold blue";
-		format = "[$path](style)";
-		truncation_lenght = 3;
+		format = "[$path]($style)";
+		truncation_length = 3;
 		truncate_to_repo = false;
 	};
 
 	git_branch = {
 		style = "green";
-		format = "[#$symbol$branch]($style)";
+		format = "[#$branch$symbol]($style)";
 	};
 
 	git_status = {
 		style = "red";
-		fromat = "[$all_status$ahead_behind]($style)";
+		format = "[-$all_status$ahead_behind-]($style)";
 	};
 
 	character = {
-		success_symbol = "[->](bold green)";
+		success_symbol = "[->](bold blue)";
 		error_symbol = "[->](bold red)";
 	};
       
