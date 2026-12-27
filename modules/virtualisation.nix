@@ -1,9 +1,16 @@
+{ config, pkgs-stable, lib, ... }:
+
 {
-  virtualisation.virtualbox.host.enable = true;
-  virtualisation.virtualbox.host.enableExtensionPack = true;
-  
-  ## add user as member
-  users.extraGroups.vboxusers.members = [
-	"lococo"
-  ];
+  virtualisation.libvirtd ={
+    enable = true;
+    qemu = {
+	package = pkgs-stable.qemu_kvm;
+	swtpm.enable = true;
+    };
+  };
+
+  programs.virt-manager.enable = true;
+
+  virtualisation.spiceUSBRedirection.enable = true;
+
 }

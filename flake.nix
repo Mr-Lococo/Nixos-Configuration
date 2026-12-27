@@ -48,6 +48,7 @@
 		./modules/gaming.nix
 		./modules/development.nix
 		./modules/services.nix
+		./modules/virtualisation.nix
 
 		home-manager.nixosModules.home-manager
 		{
