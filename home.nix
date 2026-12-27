@@ -94,13 +94,20 @@
     };
 
     shellAliases = {
+	## python
 	mkvenv = "python3 -m venv .venv";
 	onvenv = "source .venv/bin/activate";
 	offvenv = "deactivate";
-	
+	## system rebuild and test
 	switch-build = "sudo nixos-rebuild switch --flake /etc/nixos#nixos-pc";
 	test-build = "sudo nixos-rebuild test --flake /etc/nixos#nixos-pc";
-	clearOS = "sudo nix-collect-garbage --delete-older-than 14d && sudo nix-store --optimise";
+	## clean system
+	clean-os = "sudo nix-collect-garbage --delete-older-than 14d && sudo nix-store --optimise";
+	clean-os-full = "sudo nix-collect-garbage -d && sudo nix-store --optimise"; ## deletes all generations.
+	## inspect system
+	nix-size = "sudo nix path-info -Sh /run/current-system";
+	nix-generations = "sudo nix-env --list-generations --profile /nix/var/nix/profiles/system";
+
     };
     initContent = ''
         setopt AUTO_CD
