@@ -6,6 +6,7 @@
   imports = [
     (hardware-config.outPath + "/hardware-configuration.nix")
     ./Modules/System/boot.nix
+    ./Modules/System/desktop.nix
     ./Modules/System/locale.nix
     ./Modules/System/network.nix
     ./Modules/System/nix.nix

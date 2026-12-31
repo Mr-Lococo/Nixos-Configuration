@@ -4,6 +4,7 @@
     ./packages.nix
     ./Programs/git.nix
     ./Programs/vesktop.nix
+    ./Programs/kitty.nix
     ./Services/ssh-agent.nix
   ];
 
