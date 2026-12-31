@@ -20,7 +20,7 @@
       username = "lococo";
       ## stable package
       pkgs-stable = import nixpkgs {
-        inherit system
+        inherit system;
         config.allowUnfree = true;
       };
       ## unstable package
