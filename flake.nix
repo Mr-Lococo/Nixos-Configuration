@@ -11,9 +11,15 @@
 	    inputs.nixpkgs.follows = "nixpkgs"; ## uses stable package
      };
 
+    ## hardware
+    hardware-config = {
+      url = "path:/etc/nixos-hardware";
+      flake = false;
+    };
+
   };
 
-  outputs = { nixpkgs, nixpkgs-unstable, ... } @ inputs:
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, hardware-config,... } @ inputs:
     let
       system = "x86_64-linux";
       hostname = "nixos-pc";
@@ -25,23 +31,23 @@
       };
       ## unstable package
       pkgs-unstable = import nixpkgs-unstable {
-        inherit system
+        inherit system;
         config.allowUnfree = true;
       };
     in
     {
-      nixosConfigurations.${hostname} = pkgs-stable.lib.nixosSystem { ## build on stable
+      nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem { ## build on stable
         inherit system;
-        specialArgs = { inherit inputs pkgs-unstable pkgs-stable username };
+        specialArgs = { inherit inputs pkgs-unstable pkgs-stable hardware-config; };
         modules = [
-          .configuration.nix
+          ./configuration.nix
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = { inherit inputs pkgs-unstable pkgs-stable username; };
             home-manager.users.${username} = import ./Home/${username}/default.nix;
-          };
+          }
         ];
       };
     };

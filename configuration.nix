@@ -1,8 +1,8 @@
-{ pkgs-stable, pkgs-unstable, lib, ... }:
+{ pkgs-stable, pkgs-unstable, lib, hardware-config, ... }:
 
 {
   imports = [
-    ../nixos-hardware/hardware-configuration.nix
+    (hardware-config.outPath + "/hardware-configuration.nix")
     ./Modules/System/boot.nix
     ./Modules/System/locale.nix
     ./Modules/System/network.nix
@@ -15,6 +15,6 @@
     ./Modules/Services/tailscale.nix
     ./Modules/Development/docker.nix
     ./Modules/Development/virtualisation.nix
-    ./Modules/Gaming/steam.nix
+    ./Modules/Gameing/steam.nix
   ];
 }

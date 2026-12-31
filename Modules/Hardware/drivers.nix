@@ -14,7 +14,7 @@
     ## stable version
     branch = "stable";
     ## wayland compatibility
-    modesettings.enable = true;
+    modesetting.enable = true;
 
     ## nvidia utility
     nvidiaSettings = true;
