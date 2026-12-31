@@ -1,13 +1,15 @@
 { config, pkgs-unstable, pkgs-stable, ... }:
+
 {
   nix = {
-    ## experimental Features
+    ## Nix daemon settings
     settings = {
       experimental-features = [
         "nix-command"
         "flakes"
       ];
-      ## binary caches
+
+      ## Binary caches
       substituters = [
         "https://cache.nixos.org/"
         "https://cache.nixos-cuda.org/"
@@ -18,25 +20,23 @@
         "cache.nixos-cuda.org:74DUi4Ye579gUqzH4zi9L9IyiJBlDpMRn9MBN8oNan9M="
       ];
 
-      ## build optimization
+      ## Build optimization
       auto-optimise-store = true;
-
-      ## allow multiple builds
       max-jobs = "auto";
       cores = 0;
+    };
 
-      ## automatic garbage collection
-      gc = {
-        automatic = true;
-        dates = "weekly";
-        options = "--delete-older-then 14d";
-      };
+    ## Automatic garbage collection
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 14d";
+    };
 
-      ## automatic store optimization
-      optimise = {
-        automatic = true;
-        dates = [ "weekly" ];
-      };
+    ## Automatic store optimization
+    optimise = {
+      automatic = true;
+      dates = [ "weekly" ];
     };
   };
 }

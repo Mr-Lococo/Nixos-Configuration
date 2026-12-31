@@ -7,9 +7,5 @@
     ./Services/ssh-agent.nix
   ];
 
-  home = {
-    username = "${username}";
-    homeDirectory = "/home/${username}";
-    stateVersion = "26.11";
-  };
+  home.stateVersion = "26.11";
 }

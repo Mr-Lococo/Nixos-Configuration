@@ -1,6 +1,8 @@
 { pkgs-stable, pkgs-unstable, lib, hardware-config, ... }:
 
 {
+  nixpkgs.config.allowUnfree = true;
+
   imports = [
     (hardware-config.outPath + "/hardware-configuration.nix")
     ./Modules/System/boot.nix
@@ -8,6 +10,7 @@
     ./Modules/System/network.nix
     ./Modules/System/nix.nix
     ./Modules/System/security.nix
+    ./Modules/System/users.nix
     ./Modules/Hardware/drivers.nix
     ./Modules/Hardware/storage.nix
     ./Modules/Services/audio.nix
