@@ -15,6 +15,7 @@
     ./Modules/Hardware/drivers.nix
     ./Modules/Hardware/storage.nix
     ./Modules/Services/audio.nix
+    ./Modules/Services/flatpak.nix
     ./Modules/Services/openssh.nix
     ./Modules/Services/tailscale.nix
     ./Modules/Development/docker.nix

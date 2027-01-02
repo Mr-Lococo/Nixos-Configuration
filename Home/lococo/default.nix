@@ -5,6 +5,9 @@
     ./Programs/git.nix
     ./Programs/vesktop.nix
     ./Programs/kitty.nix
+    ./Programs/firefox.nix
+    ./Programs/prismlauncher.nix
+    ./Programs/zsh.nix
     ./Services/ssh-agent.nix
   ];
 

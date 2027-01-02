@@ -1,4 +1,4 @@
-{ config, pkgs-unstable, pkgs-stable, ... }:
+{ ... }:
 
 {
   nix = {
@@ -10,16 +10,14 @@
       ];
 
       ## Binary caches
-      substituters = [
-        "https://cache.nixos.org/"
-        "https://cache.nixos-cuda.org/"
-      ];
-
       trusted-public-keys = [
-        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-        "cache.nixos-cuda.org:74DUi4Ye579gUqzH4zi9L9IyiJBlDpMRn9MBN8oNan9M="
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjU="
       ];
 
+      substituters = [
+        "http://cache.nixos.org/"
+      ];
+     
       ## Build optimization
       auto-optimise-store = true;
       max-jobs = "auto";
